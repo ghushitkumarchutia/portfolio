@@ -2,22 +2,52 @@ import { useEffect, useState, useRef } from "react";
 
 const CustomCursor = () => {
   const cursorRef = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const positionRef = useRef({ x: 0, y: 0 });
+  const frameRef = useRef(null);
+  const isVisibleRef = useRef(false);
   const [isTextHovered, setIsTextHovered] = useState(false);
-  const [isPointer, setIsPointer] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const onMouseMove = (e) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+    const schedulePositionUpdate = (x, y) => {
+      positionRef.current.x = x;
+      positionRef.current.y = y;
+
+      if (frameRef.current !== null) return;
+
+      frameRef.current = window.requestAnimationFrame(() => {
+        frameRef.current = null;
+        const cursor = cursorRef.current;
+        if (!cursor) return;
+
+        const { x: latestX, y: latestY } = positionRef.current;
+        cursor.style.transform = `translate3d(${latestX}px, ${latestY}px, 0) translate(-50%, -50%)`;
+      });
     };
 
-    const onMouseLeave = () => setIsVisible(false);
-    const onMouseEnter = () => setIsVisible(true);
+    const showCursor = () => {
+      if (isVisibleRef.current) return;
+      isVisibleRef.current = true;
+      if (cursorRef.current) cursorRef.current.style.opacity = "1";
+    };
 
-    const onMouseOver = (e) => {
-      const target = e.target;
+    const onMouseMove = (event) => {
+      schedulePositionUpdate(event.clientX, event.clientY);
+      showCursor();
+    };
+
+    const onMouseLeave = () => {
+      isVisibleRef.current = false;
+      if (cursorRef.current) cursorRef.current.style.opacity = "0";
+    };
+
+    const onMouseEnter = (event) => {
+      schedulePositionUpdate(event.clientX, event.clientY);
+      showCursor();
+    };
+
+    const onMouseOver = (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
 
       const isText =
         target.tagName === "P" ||
@@ -42,7 +72,6 @@ const CustomCursor = () => {
         window.getComputedStyle(target).cursor === "pointer";
 
       setIsTextHovered(isText && !isClickable);
-      setIsPointer(isClickable && !isText);
     };
 
     window.addEventListener("mousemove", onMouseMove);
@@ -55,8 +84,12 @@ const CustomCursor = () => {
       window.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("mouseenter", onMouseEnter);
       window.removeEventListener("mouseover", onMouseOver);
+      if (frameRef.current !== null) {
+        window.cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
+      }
     };
-  }, [isVisible]);
+  }, []);
 
   const baseSize = isTextHovered
     ? { w: "4px", h: "40px" }
@@ -79,13 +112,13 @@ const CustomCursor = () => {
       `}</style>
       <div
         ref={cursorRef}
-        className={`fixed top-0 left-0 z-9999 pointer-events-none rounded-full transition-[width,height,transform,background-color,border-radius] duration-300 ease-out flex items-center justify-center ${cursorColor}`}
+        className={`fixed top-0 left-0 z-9999 pointer-events-none rounded-full will-change-transform transition-[width,height,background-color,border-radius] duration-300 ease-out flex items-center justify-center ${cursorColor}`}
         style={{
-          transform: `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%)`,
+          transform: "translate3d(0, 0, 0) translate(-50%, -50%)",
           width: baseSize.w,
           height: baseSize.h,
           borderRadius: isTextHovered ? "2px" : "50%",
-          opacity: isVisible ? 1 : 0,
+          opacity: 0,
         }}
       />
     </>
