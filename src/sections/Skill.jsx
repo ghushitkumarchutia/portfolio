@@ -1,16 +1,76 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTheme } from "../context/ThemeContext";
 import { IoClose } from "react-icons/io5";
 import noiseTexture from "../assets/images/noise.webp";
 
+const SKILL_CATEGORIES = [
+  {
+    label: "RESEARCH & TESTING",
+    skills: [
+      "User interviews",
+      "Contextual inquiry",
+      "Usability testing",
+      "User flows & wireframes",
+    ],
+  },
+  {
+    label: "INTERACTION & VISUAL DESIGN",
+    skills: [
+      "Interaction design",
+      "High-fidelity UI",
+      "Information architecture",
+      "Visual hierarchy",
+      "Typography & spacing",
+      "Accessibility & responsive design",
+    ],
+  },
+  {
+    label: "DATA-DENSE FINANCIAL UI",
+    skills: [
+      "Dashboards & reports",
+      "Financial tables & ledgers",
+      "Complex forms",
+      "Credit memos & covenant workflows",
+      "Portfolio monitoring",
+      "Fund accounting & LP reports",
+      "B2B SaaS & fintech",
+    ],
+  },
+  {
+    label: "FIGMA & DESIGN SYSTEMS",
+    skills: [
+      "Figma",
+      "Components & variants",
+      "Auto layout",
+      "Interactive prototyping",
+      "Component libraries & design tokens",
+      "HTML/CSS & Tailwind",
+    ],
+  },
+  {
+    label: "AI, PRIVACY & DELIVERY",
+    skills: [
+      "AI/LLM experiences",
+      "AI output review & correction",
+      "Source attribution",
+      "Consent & data-access patterns",
+      "Data masking (DPDP / DLP)",
+      "Engineer handoff & build review",
+    ],
+  },
+];
+
 const Skill = ({ onClose }) => {
   const { isDark } = useTheme();
-  const [isSpinning, setIsSpinning] = useState(false);
+  const [spinKey, setSpinKey] = useState(0);
+  const closeTimerRef = useRef(null);
 
   useEffect(() => {
-    setIsSpinning(true);
-    const timer = setTimeout(() => setIsSpinning(false), 500);
-    return () => clearTimeout(timer);
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
   }, []);
 
   const bg = isDark ? "bg-[#090909]" : "bg-[#f4f4f5]";
@@ -23,34 +83,14 @@ const Skill = ({ onClose }) => {
   const cardBorder = isDark ? "border-[#242424]" : "border-[#d1d5db]";
 
   const handleClose = () => {
-    setIsSpinning(true);
-    setTimeout(() => {
+    if (closeTimerRef.current !== null) return;
+
+    setSpinKey((key) => key + 1);
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
       onClose();
     }, 400);
   };
-
-  const skillCategories = [
-    {
-      label: "LANGUAGES",
-      skills: ["C++", "Python", "JavaScript", "TypeScript"],
-    },
-    {
-      label: "BACKEND",
-      skills: ["Node.js", "Express.js", "Fastify", "REST APIs"],
-    },
-    {
-      label: "DATABASES",
-      skills: ["MongoDB", "MySQL", "PostgreSQL", "Redis"],
-    },
-    {
-      label: "CLOUD & DEVOPS",
-      skills: ["AWS", "Docker", "Kubernetes", "CI/CD", "Linux"],
-    },
-    {
-      label: "TOOLS/PLATFORMS",
-      skills: ["Git", "GitHub", "Postman", "VS Code"],
-    },
-  ];
 
   return (
     <section
@@ -68,20 +108,24 @@ const Skill = ({ onClose }) => {
       />
 
       <div
-        className={`min-h-full md:rounded-t-[36px] pt-[10px] px-[10px] md:pt-[14.5px] md:px-[14.5px] pb-8 border-2 border-b-0 ${cardBorder} overflow-visible ${bg}`}
+        className={`min-h-full md:rounded-t-[36px] pt-2.5 px-2.5 md:pt-[14.5px] md:px-[14.5px] pb-8 border-2 border-b-0 ${cardBorder} overflow-visible ${bg}`}
       >
         <button
+          type='button'
           onClick={handleClose}
-          className={`group absolute top-[60px] md:top-[70px] left-1/2 -translate-x-1/2 z-30 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer border-2 overflow-hidden ${isDark ? "border-[#333] hover:bg-neutral-600/15" : "border-[#d1d5db] hover:bg-black/5"} transition-colors`}
+          aria-label='Close skills'
+          className={`group absolute top-15 md:top-17.5 left-1/2 -translate-x-1/2 z-30 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer border-2 overflow-hidden ${isDark ? "border-[#333] hover:bg-neutral-600/15" : "border-[#d1d5db] hover:bg-black/5"} transition-colors`}
         >
           <IoClose
-            className={`w-[23px] h-[23px] text-[#8f8f8f] group-hover:text-white transition-all duration-500 ease-out ${isSpinning ? "animate-spin-once" : ""}`}
+            key={spinKey}
+            aria-hidden='true'
+            className='w-5.75 h-5.75 text-[#8f8f8f] group-hover:text-white transition-all duration-500 ease-out animate-spin-once'
           />
         </button>
 
-        <div className='max-w-[900px] mx-auto pt-[120px] md:pt-32 pb-8'>
-          {skillCategories.map((category, catIndex) => (
-            <div key={catIndex} className='mb-7 md:mb-10'>
+        <div className='max-w-225 mx-auto pt-30 md:pt-32 pb-8'>
+          {SKILL_CATEGORIES.map((category) => (
+            <div key={category.label} className='mb-7 md:mb-10'>
               <div className='mb-5 md:mb-6 text-center'>
                 <span
                   className={`text-[14px] md:text-[18px] font-dmsans-light tracking-[0.2em] uppercase ${textLabel}`}
@@ -89,15 +133,15 @@ const Skill = ({ onClose }) => {
                   {category.label}
                 </span>
                 <div
-                  className={`md:w-[300px] w-[200px] mx-auto h-[1.5px] ${separatorColor} mt-[5px]`}
+                  className={`md:w-75 w-50 mx-auto h-[1.5px] ${separatorColor} mt-1.25`}
                 ></div>
               </div>
 
               <div className='flex flex-wrap justify-center gap-2 md:gap-3'>
-                {category.skills.map((skill, skillIndex) => (
+                {category.skills.map((skill) => (
                   <span
-                    key={skillIndex}
-                    className={`text-[13px] md:text-[16.5px] font-bricolage-light px-5 md:px-7 py-[12px] md:py-[14px] rounded-full transition-colors duration-300 ${pillClass}`}
+                    key={skill}
+                    className={`text-[13px] md:text-[16.5px] font-bricolage-light px-5 md:px-7 py-3 md:py-3.5 rounded-full transition-colors duration-300 ${pillClass}`}
                   >
                     {skill}
                   </span>
