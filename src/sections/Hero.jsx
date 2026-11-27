@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { createElement, memo, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
 import {
   FaGithub,
@@ -10,18 +10,19 @@ import { HiOutlineMail } from "react-icons/hi";
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { IoCopyOutline } from "react-icons/io5";
 import {
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
   SiFigma,
-  SiJavascript,
-  SiTypescript,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiPostgresql,
-  SiDocker,
-  SiGit,
+  SiRive,
+  SiSketch,
+  SiPenpot,
+  SiFramer,
+  SiCanva,
+  SiAdobephotoshop,
+  SiAdobeillustrator,
+  SiMiro,
+  SiProtodotio,
+  SiWebflow,
+  SiMaze,
+  SiHotjar,
 } from "react-icons/si";
 import noiseTexture from "../assets/images/noise.webp";
 import profile from "../assets/images/profile.webp";
@@ -37,6 +38,67 @@ const ArrowIcon = ({ className = "" }) => (
     <path d='M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z' />
   </svg>
 );
+
+const DESIGN_SKILL_ROWS = [
+  [
+    { Icon: SiFigma, color: "text-[#F24E1E]" },
+    { Icon: SiRive, color: "text-[#1DFF97]" },
+    { Icon: SiSketch, color: "text-[#FDB300]" },
+    { Icon: SiPenpot, color: "text-[#FF4154]" },
+    { Icon: SiFramer, color: "text-[#0055FF]" },
+    { Icon: SiCanva, color: "text-[#00C4CC]" },
+  ],
+  [
+    { Icon: SiAdobephotoshop, color: "text-[#31A8FF]" },
+    { Icon: SiAdobeillustrator, color: "text-[#FF9A00]" },
+    { Icon: SiMiro, color: "text-[#FFD02F]" },
+    { Icon: SiProtodotio, color: "text-[#38BDF8]" },
+    { Icon: SiWebflow, color: "text-[#146EF5]" },
+    { Icon: SiMaze, color: "text-[#5F5AF6]" },
+    { Icon: SiHotjar, color: "text-[#FD3A5C]" },
+  ],
+];
+
+const DUPLICATED_DESIGN_SKILL_ROWS = DESIGN_SKILL_ROWS.map((row) =>
+  Array(10).fill(row).flat(),
+);
+
+const DesignSkillsMarquee = memo(function DesignSkillsMarquee({ isDark }) {
+  return (
+    <div className='flex-1 w-full flex flex-col justify-center gap-2 relative overflow-hidden pb-1'>
+      {DUPLICATED_DESIGN_SKILL_ROWS.map((skills, rowIndex) => (
+        <div
+          key={rowIndex}
+          className='flex overflow-hidden select-none w-full mask-gradient'
+        >
+          {[0, 1].map((copyIndex) => (
+            <div
+              key={copyIndex}
+              className='marquee__content'
+              style={
+                rowIndex === 1 ? { animationDirection: "reverse" } : undefined
+              }
+              aria-hidden={copyIndex === 1 ? true : undefined}
+            >
+              {skills.map(({ Icon, color }, index) => (
+                <div
+                  key={index}
+                  className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                    isDark
+                      ? "bg-[#1c1c1c]"
+                      : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+                  }`}
+                >
+                  {createElement(Icon, { className: `w-8 h-8 ${color}` })}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+});
 
 const Hero = ({ onShowAbout, onShowProject, onShowSkill }) => {
   const { isDark, toggleTheme } = useTheme();
@@ -57,28 +119,6 @@ const Hero = ({ onShowAbout, onShowProject, onShowSkill }) => {
   const cardBorder = isDark ? "border-[#242424]" : "border-[#d1d5db]";
   const textMuted = isDark ? "text-[#666]" : "text-[#6b7680]";
   const textLabel = isDark ? "text-[#666]" : "text-[#6b7680]";
-
-  const row1Skills = [
-    { Icon: SiReact, color: "text-[#61DAFB]" },
-    { Icon: SiNextdotjs, color: isDark ? "text-white" : "text-black" },
-    { Icon: SiTailwindcss, color: "text-[#06B6D4]" },
-    { Icon: SiFigma, color: "text-[#F24E1E]" },
-    { Icon: FaGithub, color: isDark ? "text-white" : "text-black" },
-    { Icon: SiJavascript, color: "text-[#F7DF1E]" },
-  ];
-
-  const row2Skills = [
-    { Icon: SiTypescript, color: "text-[#3178C6]" },
-    { Icon: SiNodedotjs, color: "text-[#339933]" },
-    { Icon: SiExpress, color: isDark ? "text-white" : "text-black" },
-    { Icon: SiMongodb, color: "text-[#47A248]" },
-    { Icon: SiPostgresql, color: "text-[#4169E1]" },
-    { Icon: SiDocker, color: "text-[#2496ED]" },
-    { Icon: SiGit, color: "text-[#F05032]" },
-  ];
-
-  const duplicatedSkillsRow1 = Array(10).fill(row1Skills).flat();
-  const duplicatedSkillsRow2 = Array(10).fill(row2Skills).flat();
 
   return (
     <section className={`relative z-10 h-screen overflow-hidden p-3 ${bg}`}>
@@ -176,8 +216,8 @@ const Hero = ({ onShowAbout, onShowProject, onShowSkill }) => {
                     ABOUT
                   </span>
                   <p className='text-[34px] font-bricolage-light leading-snug max-w-[90%] mb-16'>
-                    A backend developer, passionate about crafting clean code
-                    and scalable systems.
+                    I design interfaces that make complex products easier to
+                    understand and use.
                   </p>
 
                   <div className='absolute flex items-center bottom-0 right-0'>
@@ -231,7 +271,7 @@ const Hero = ({ onShowAbout, onShowProject, onShowSkill }) => {
                 </a>
                 <a
                   href='#'
-                  className={`flex-1 w-full rounded-t-[16px] rounded-b-[27.5px] flex items-center justify-center border ${cardBorder} transition-all ${card}`}
+                  className={`flex-1 w-full rounded-t-2xl rounded-b-[27.5px] flex items-center justify-center border ${cardBorder} transition-all ${card}`}
                 >
                   <FaXTwitter
                     className={`w-8 h-8 ${isDark ? "text-white" : "text-[#1a1a1a]"}`}
@@ -253,76 +293,7 @@ const Hero = ({ onShowAbout, onShowProject, onShowSkill }) => {
                     CLICK & VIEW ALL
                   </span>
                 </span>
-                <div className='flex-1 w-full flex flex-col justify-center gap-2 relative overflow-hidden pb-1'>
-                  <div className='flex overflow-hidden select-none w-full mask-gradient'>
-                    <div className='marquee__content'>
-                      {duplicatedSkillsRow1.map(({ Icon, color }, index) => (
-                        <div
-                          key={index}
-                          className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                            isDark
-                              ? "bg-[#1c1c1c]"
-                              : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
-                          }`}
-                        >
-                          <Icon className={`w-8 h-8 ${color}`} />
-                        </div>
-                      ))}
-                    </div>
-                    <div className='marquee__content' aria-hidden='true'>
-                      {duplicatedSkillsRow1.map(({ Icon, color }, index) => (
-                        <div
-                          key={index}
-                          className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                            isDark
-                              ? "bg-[#1c1c1c]"
-                              : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
-                          }`}
-                        >
-                          <Icon className={`w-8 h-8 ${color}`} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className='flex overflow-hidden select-none w-full mask-gradient'>
-                    <div
-                      className='marquee__content'
-                      style={{ animationDirection: "reverse" }}
-                    >
-                      {duplicatedSkillsRow2.map(({ Icon, color }, index) => (
-                        <div
-                          key={index}
-                          className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                            isDark
-                              ? "bg-[#1c1c1c]"
-                              : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
-                          }`}
-                        >
-                          <Icon className={`w-8 h-8 ${color}`} />
-                        </div>
-                      ))}
-                    </div>
-                    <div
-                      className='marquee__content'
-                      style={{ animationDirection: "reverse" }}
-                      aria-hidden='true'
-                    >
-                      {duplicatedSkillsRow2.map(({ Icon, color }, index) => (
-                        <div
-                          key={index}
-                          className={`w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                            isDark
-                              ? "bg-[#1c1c1c]"
-                              : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
-                          }`}
-                        >
-                          <Icon className={`w-8 h-8 ${color}`} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <DesignSkillsMarquee isDark={isDark} />
               </button>
 
               <div

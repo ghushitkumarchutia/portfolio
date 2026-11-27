@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { createElement, memo, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
 import {
   FaXTwitter,
@@ -10,11 +10,12 @@ import { HiOutlineMail } from "react-icons/hi";
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { IoCopyOutline } from "react-icons/io5";
 import {
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
   SiFigma,
-  SiJavascript,
+  SiRive,
+  SiSketch,
+  SiPenpot,
+  SiFramer,
+  SiCanva,
 } from "react-icons/si";
 import noiseTexture from "../assets/images/noise.webp";
 import profile from "../assets/images/profile.webp";
@@ -30,6 +31,53 @@ const ArrowIcon = ({ className = "" }) => (
     <path d='M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z' />
   </svg>
 );
+
+const MOBILE_DESIGN_SKILLS = [
+  { Icon: SiFigma, color: "text-[#F24E1E]" },
+  { Icon: SiRive, color: "text-[#1DFF97]" },
+  { Icon: SiSketch, color: "text-[#FDB300]" },
+  { Icon: SiPenpot, color: "text-[#FF4154]" },
+  { Icon: SiFramer, color: "text-[#0055FF]" },
+  { Icon: SiCanva, color: "text-[#00C4CC]" },
+];
+
+const DUPLICATED_MOBILE_DESIGN_SKILLS = Array(10)
+  .fill(MOBILE_DESIGN_SKILLS)
+  .flat();
+
+const MobileDesignSkillsMarquee = memo(function MobileDesignSkillsMarquee({
+  isDark,
+}) {
+  return (
+    <div className='flex-1 w-[95%] flex items-center justify-center relative overflow-hidden'>
+      <div className='marquee marquee-mask w-full'>
+        {[0, 1].map((copyIndex) => (
+          <div
+            key={copyIndex}
+            className='marquee__content gap-4 pr-4'
+            aria-hidden={copyIndex === 1 ? true : undefined}
+          >
+            {DUPLICATED_MOBILE_DESIGN_SKILLS.map(({ Icon, color }, index) => (
+              <div
+                key={index}
+                className={[
+                  "w-14 h-14 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300",
+                  isDark
+                    ? "bg-[#252525]"
+                    : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]",
+                ].join(" ")}
+              >
+                {createElement(Icon, {
+                  className: ["w-7 h-7", color].join(" "),
+                })}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+});
 
 const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
   const { isDark, toggleTheme } = useTheme();
@@ -48,19 +96,7 @@ const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
   const cardLight = "bg-[#fff] text-[#1a1a1a]";
   const card = isDark ? cardDark : cardLight;
   const cardBorder = isDark ? "border-[#242424]" : "border-[#d1d5db]";
-  const textMuted = isDark ? "text-[#666]" : "text-[#6b7680]";
   const textLabel = isDark ? "text-[#666]" : "text-[#6b7680]";
-
-  const row1Skills = [
-    { Icon: SiReact, color: "text-[#61DAFB]" },
-    { Icon: SiNextdotjs, color: isDark ? "text-white" : "text-black" },
-    { Icon: SiTailwindcss, color: "text-[#06B6D4]" },
-    { Icon: SiFigma, color: "text-[#F24E1E]" },
-    { Icon: FaGithub, color: isDark ? "text-white" : "text-black" },
-    { Icon: SiJavascript, color: "text-[#F7DF1E]" },
-  ];
-
-  const duplicatedSkills = Array(10).fill(row1Skills).flat();
 
   return (
     <section className={`relative z-10 min-h-screen p-2 ${bg}`}>
@@ -75,7 +111,7 @@ const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
         aria-hidden='true'
       />
 
-      <div className={`space-y-[10px]`}>
+      <div className={`space-y-2.5`}>
         <div className={`rounded-[34px] overflow-hidden aspect-square ${card}`}>
           <img
             src={profile}
@@ -90,7 +126,7 @@ const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
         </div>
         <div
           onClick={onShowAbout}
-          className={`border ${cardBorder} rounded-[30px] pt-[30px] pr-4 pb-4 pl-8 flex flex-col justify-between group transition-colors duration-150 ${isDark ? "hover:bg-white/5" : ""} ${card}`}
+          className={`border ${cardBorder} rounded-[30px] pt-7.5 pr-4 pb-4 pl-8 flex flex-col justify-between group transition-colors duration-150 ${isDark ? "hover:bg-white/5" : ""} ${card}`}
         >
           <span
             className={`text-[20px] tracking-[0.2em] font-dmsans-light uppercase ${textLabel}`}
@@ -98,8 +134,8 @@ const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
             ABOUT
           </span>
           <p className='text-[23px] font-bricolage-light leading-snug my-4'>
-            A backend developer, passionate about crafting clean code and
-            scalable systems.
+            I design interfaces that make complex products easier to understand
+            and use.
           </p>
           <div className='flex justify-end'>
             <button
@@ -115,51 +151,28 @@ const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
             </button>
           </div>
         </div>
-        <div className='grid grid-cols-[1fr_auto] gap-[10px]'>
+        <div className='grid grid-cols-[1fr_auto] gap-2.5'>
           <div
             onClick={onShowSkill}
-            className={`border ${cardBorder} rounded-[25px] p-5 h-[160px] flex flex-col items-center overflow-hidden cursor-pointer group ${card}`}
+            className={`border ${cardBorder} rounded-[25px] p-5 h-40 flex flex-col items-center overflow-hidden cursor-pointer group ${card}`}
           >
             <span
               className={`text-[17px] tracking-wide font-dmsans-light uppercase mb-2 ${textLabel}`}
             >
               Click to view all
             </span>
-            <div className='flex-1 w-[95%] flex items-center justify-center relative overflow-hidden'>
-              <div className='marquee marquee-mask w-full'>
-                <div className='marquee__content gap-4 pr-4'>
-                  {duplicatedSkills.map((skill, index) => (
-                    <div
-                      key={index}
-                      className={`w-14 h-14 rounded-[12px] flex items-center justify-center shrink-0 transition-colors duration-300 ${isDark ? "bg-[#252525]" : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]"}`}
-                    >
-                      <skill.Icon className={`w-7 h-7 ${skill.color}`} />
-                    </div>
-                  ))}
-                </div>
-                <div className='marquee__content gap-4 pr-4' aria-hidden='true'>
-                  {duplicatedSkills.map((skill, index) => (
-                    <div
-                      key={index}
-                      className={`w-14 h-14 rounded-[12px] flex items-center justify-center shrink-0 transition-colors duration-300 ${isDark ? "bg-[#252525]" : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]"}`}
-                    >
-                      <skill.Icon className={`w-7 h-7 ${skill.color}`} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <MobileDesignSkillsMarquee isDark={isDark} />
           </div>
 
           <div
-            className={`border ${cardBorder} rounded-[25px] w-[120px] h-[160px] flex items-center justify-center cursor-pointer ${card}`}
+            className={`border ${cardBorder} rounded-[25px] w-30 h-40 flex items-center justify-center cursor-pointer ${card}`}
             onClick={toggleTheme}
           >
             <div
-              className={`w-[80px] h-[44px] rounded-full px-1 relative flex items-center transition-colors duration-500 border-[1.7px] ${isDark ? "bg-[#252525] border-[#444]" : "bg-[#d0d0d0] border-[#b0b0b0]"}`}
+              className={`w-20 h-11 rounded-full px-1 relative flex items-center transition-colors duration-500 border-[1.7px] ${isDark ? "bg-[#252525] border-[#444]" : "bg-[#d0d0d0] border-[#b0b0b0]"}`}
             >
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center bg-[#0a0a0a] transition-all duration-500 ease-in-out ${isDark ? "ml-0" : "ml-[36px]"}`}
+                className={`w-8 h-8 rounded-full flex items-center justify-center bg-[#0a0a0a] transition-all duration-500 ease-in-out ${isDark ? "ml-0" : "ml-9"}`}
               >
                 <IoMoon
                   className={`w-4 h-4 text-[#d4c896] absolute transition-all duration-300 ease-out ${isDark ? "opacity-100 scale-100" : "opacity-0 scale-0"}`}
@@ -231,7 +244,7 @@ const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
             {emailCopied ? (
               <span className='text-green-500 text-sm'>✓</span>
             ) : (
-              <IoCopyOutline className='w-[18px] h-[18px] opacity-100' />
+              <IoCopyOutline className='w-4.5 h-4.5 opacity-100' />
             )}
           </button>
         </div>
@@ -254,7 +267,7 @@ const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
               />
             </a>
             <a
-              href='mailto:ghushitchutia@gamil.com'
+              href='mailto:ghushitchutia@gmail.com'
               className={`aspect-square flex items-center justify-center border rounded-[18px] transition-all duration-200 ${isDark ? "bg-[#1a1a1a]" : "bg-white"} ${cardBorder}`}
             >
               <HiOutlineMail
