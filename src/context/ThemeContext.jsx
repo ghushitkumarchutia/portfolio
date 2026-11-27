@@ -1,30 +1,70 @@
-import { createContext, useState, useContext, useEffect } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
-const ThemeContext = createContext();
+const THEME_STORAGE_KEY = "theme";
+const DEFAULT_IS_DARK = true;
+const ThemeContext = createContext(null);
+
+const readInitialTheme = () => {
+  try {
+    if (typeof window === "undefined") return DEFAULT_IS_DARK;
+
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === "dark") return true;
+    if (savedTheme === "light") return false;
+  } catch {
+    // Keep the default theme when browser storage is unavailable.
+  }
+
+  return DEFAULT_IS_DARK;
+};
+
+const persistTheme = (isDark) => {
+  try {
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+    }
+  } catch {
+    // Theme changes still work for the current session without storage access.
+  }
+};
 
 export const ThemeProvider = ({ children }) => {
-  const [isDark, setIsDark] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme ? savedTheme === "dark" : true;
-  });
+  const [isDark, setIsDark] = useState(readInitialTheme);
 
-  const toggleTheme = () => {
-    setIsDark((prev) => {
-      const newTheme = !prev;
-      localStorage.setItem("theme", newTheme ? "dark" : "light");
-      return newTheme;
-    });
-  };
+  const toggleTheme = useCallback(() => {
+    setIsDark((currentTheme) => !currentTheme);
+  }, []);
 
   useEffect(() => {
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+    persistTheme(isDark);
   }, [isDark]);
 
+  const contextValue = useMemo(
+    () => ({ isDark, toggleTheme }),
+    [isDark, toggleTheme],
+  );
+
   return (
-    <ThemeContext.Provider value={{ isDark, toggleTheme }}>
+    <ThemeContext.Provider value={contextValue}>
       {children}
     </ThemeContext.Provider>
   );
 };
 
-export const useTheme = () => useContext(ThemeContext);
+// eslint-disable-next-line react-refresh/only-export-components -- context hooks are intentionally colocated with their provider.
+export const useTheme = () => {
+  const context = useContext(ThemeContext);
+
+  if (context === null) {
+    throw new Error("useTheme must be used within a ThemeProvider.");
+  }
+
+  return context;
+};
