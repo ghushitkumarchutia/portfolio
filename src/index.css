@@ -4,6 +4,50 @@ body {
   @apply bg-[#0a0a0a];
 }
 
+:root[data-custom-cursor],
+:root[data-custom-cursor] *,
+:root[data-custom-cursor] *::before,
+:root[data-custom-cursor] *::after {
+  cursor: none !important;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: -20px;
+  left: -20px;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  visibility: hidden;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+:root[data-custom-cursor] .custom-cursor {
+  visibility: visible;
+}
+
+.custom-cursor__shape {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: white;
+  transition:
+    width 300ms ease-out,
+    height 300ms ease-out,
+    background-color 300ms ease-out,
+    border-radius 300ms ease-out;
+}
+
+.custom-cursor[data-text] .custom-cursor__shape {
+  width: 4px;
+  height: 40px;
+  border-radius: 2px;
+}
+
 @font-face {
   font-family: "DM Sans";
   src: url("./assets/fonts/DMSans.ttf") format("truetype");

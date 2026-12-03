@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import { useTheme } from "../context/ThemeContext";
 import { IoClose } from "react-icons/io5";
 import noiseTexture from "../assets/images/noise.webp";
-import endpointImage from "../assets/images/endpoint.webp";
-import streampulseImage from "../assets/images/streampulse.webp";
-import geomomentImage from "../assets/images/geomoment.webp";
-import cmsImage from "../assets/images/cms.webp";
+import mergelensImage from "../assets/images/mergelens.png";
+import sentinelDashboard from "../assets/images/sentinel-dashboard.png";
+import triageImage from "../assets/images/triage.png";
+import wendImage from "../assets/images/wend.png";
 
 const ArrowIcon = ({ className = "" }) => (
   <svg
@@ -40,47 +40,43 @@ const Project = ({ onClose }) => {
 
   const devProjects = [
     {
-      title: "EndPoint – API Testing Tool",
-      subtitle: "Full-Stack Web App",
+      title: "MergeLens",
+      subtitle: "AI Pull Request Reviewer",
       description:
-        "A comprehensive API testing tool with real-time monitoring and debugging capabilities.",
-      tech: ["React", "Node", "Express", "MongoDB"],
-      image: endpointImage,
-      link: "https://github.com/ghushitkumarchutia/endpoint",
+        "Reviews GitHub pull requests with repository context, then posts structured feedback back to the pull request.",
+      tech: ["Next.js", "TypeScript", "PostgreSQL", "Pinecone", "OpenRouter"],
+      image: mergelensImage,
+      link: "https://mergelens-zeta.vercel.app",
     },
     {
-      title: "StreamPulse",
-      subtitle: "Real-Time Messaging Server",
+      title: "Sentinel",
+      subtitle: "Service Availability Monitor",
       description:
-        "A persistent WebSocket server with multi-tier channel subscriptions, Redis-backed messaging, and Docker-orchestrated infrastructure.",
-      tech: ["Node", "Fastify", "WebSocket", "PostgreSQL", "Docker"],
-      image: streampulseImage,
-      link: "https://github.com/ghushitkumarchutia/streampulse",
+        "A self-hosted monitor that reports service availability and latency, shows where checks fail, and tracks when endpoints recover.",
+      tech: ["Python", "Flask", "PostgreSQL", "Docker", "Terraform"],
+      image: sentinelDashboard,
+      imageAlt:
+        "Sentinel dashboard showing service health, availability, and latency",
+      imagePosition: "object-top origin-top",
+      link: "https://github.com/ghushitkumarchutia/sentinel",
     },
     {
-      title: "GeoMoment",
-      subtitle: "Crowdsourced Geospatial Platform",
+      title: "IT Ticket Triage",
+      subtitle: "Ticket Classification Prototype",
       description:
-        "A location-based platform for tagging real-world moments, powered by geospatial queries and WebGL heatmap visualisation.",
-      tech: [
-        "React",
-        "Node",
-        "Express",
-        "MongoDB",
-        "Google Maps API",
-        "deck.gl",
-      ],
-      image: geomomentImage,
-      link: "https://geomoment.vercel.app/",
+        "A local prototype that classifies support tickets into seven categories and suggests a team, leaving uncertain assignments for human review.",
+      tech: ["Python", "scikit-learn", "TF-IDF", "Streamlit", "SQLite"],
+      image: triageImage,
+      link: "https://github.com/ghushitkumarchutia/triage",
     },
     {
-      title: "CMS",
-      subtitle: "Content Management System",
+      title: "Wend",
+      subtitle: "Collaborative Group Travel Planner",
       description:
-        "A secure content management system with OTP verification, RESTful CRUD, and IP-based rate limiting.",
-      tech: ["Node", "Express", "MongoDB", "Nodemailer"],
-      image: cmsImage,
-      link: "https://github.com/ghushitkumarchutia/cms",
+        "A group travel planning app with a React client, admin portal, Express API, and background processing.",
+      tech: ["React", "TypeScript", "Express", "PostgreSQL", "Socket.IO"],
+      image: wendImage,
+      link: "https://wend-dusky.vercel.app",
     },
   ];
 
@@ -134,16 +130,16 @@ const Project = ({ onClose }) => {
       href={project.link}
       target='_blank'
       rel='noopener noreferrer'
-      className='group block'
+      className='group flex min-w-0'
     >
       <div
-        className={`${cardBg} rounded-[24px] md:rounded-[30px] border ${cardBorder} p-[12px] md:p-[17px] transition-colors duration-300`}
+        className={`flex w-full flex-col ${cardBg} rounded-[24px] md:rounded-[30px] border ${cardBorder} p-[12px] md:p-[17px] transition-colors duration-300`}
       >
-        <div className='rounded-[15px] md:rounded-[17px] overflow-hidden aspect-16/10 relative'>
+        <div className='rounded-[15px] md:rounded-[17px] overflow-hidden aspect-16/10 relative shrink-0'>
           <img
             src={project.image}
-            alt={project.title}
-            className='w-full h-full object-cover md:scale-105 md:group-hover:scale-100 transition-transform duration-600 ease-in-out'
+            alt={project.imageAlt ?? project.title}
+            className={`w-full h-full object-cover ${project.imagePosition ?? ""} md:scale-105 md:group-hover:scale-100 transition-transform duration-600 ease-in-out`}
           />
           <div
             className='absolute inset-0 z-10 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-600 ease-in-out'
@@ -159,7 +155,7 @@ const Project = ({ onClose }) => {
           </div>
         </div>
 
-        <div className='pt-3 md:pt-5 px-1 md:pb-[5px]'>
+        <div className='flex flex-1 flex-col pt-3 md:pt-5 px-1 md:pb-[5px]'>
           <div>
             <h3
               className={`text-[18px] md:text-[22px] font-dmsans-light ${cardTextTitle} leading-tight truncate transition-colors duration-300`}
@@ -172,7 +168,7 @@ const Project = ({ onClose }) => {
               {project.subtitle}
             </p>
           </div>
-          <div className='flex items-end justify-between gap-2 mt-1'>
+          <div className='mt-auto flex items-end justify-between gap-2 pt-1'>
             <div className='flex flex-wrap gap-1.5 md:gap-2 flex-1'>
               {project.tech.map((item, idx) => (
                 <span
@@ -248,7 +244,7 @@ const Project = ({ onClose }) => {
               ></div>
             </div>
 
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 lg:gap-6'>
+            <div className='grid auto-rows-fr grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 lg:gap-6'>
               {devProjects.map((project, index) => (
                 <ProjectCard key={index} project={project} />
               ))}

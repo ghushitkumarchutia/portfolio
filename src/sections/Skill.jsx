@@ -5,58 +5,38 @@ import noiseTexture from "../assets/images/noise.webp";
 
 const SKILL_CATEGORIES = [
   {
-    label: "RESEARCH & TESTING",
+    label: "LANGUAGES",
+    skills: ["JavaScript", "TypeScript", "Python", "SQL"],
+  },
+  {
+    label: "FRONTEND",
+    skills: ["React", "Next.js", "Vite", "HTML", "CSS", "Tailwind CSS"],
+  },
+  {
+    label: "BACKEND & APIS",
     skills: [
-      "User interviews",
-      "Contextual inquiry",
-      "Usability testing",
-      "User flows & wireframes",
+      "Node.js",
+      "Express.js",
+      "Flask",
+      "REST APIs",
+      "WebSockets",
+      "GitHub webhooks",
     ],
   },
   {
-    label: "INTERACTION & VISUAL DESIGN",
+    label: "DATA & MACHINE LEARNING",
     skills: [
-      "Interaction design",
-      "High-fidelity UI",
-      "Information architecture",
-      "Visual hierarchy",
-      "Typography & spacing",
-      "Accessibility & responsive design",
+      "PostgreSQL",
+      "SQLite",
+      "Redis",
+      "Pinecone",
+      "scikit-learn",
+      "TF-IDF",
     ],
   },
   {
-    label: "DATA-DENSE FINANCIAL UI",
-    skills: [
-      "Dashboards & reports",
-      "Financial tables & ledgers",
-      "Complex forms",
-      "Credit memos & covenant workflows",
-      "Portfolio monitoring",
-      "Fund accounting & LP reports",
-      "B2B SaaS & fintech",
-    ],
-  },
-  {
-    label: "FIGMA & DESIGN SYSTEMS",
-    skills: [
-      "Figma",
-      "Components & variants",
-      "Auto layout",
-      "Interactive prototyping",
-      "Component libraries & design tokens",
-      "HTML/CSS & Tailwind",
-    ],
-  },
-  {
-    label: "AI, PRIVACY & DELIVERY",
-    skills: [
-      "AI/LLM experiences",
-      "AI output review & correction",
-      "Source attribution",
-      "Consent & data-access patterns",
-      "Data masking (DPDP / DLP)",
-      "Engineer handoff & build review",
-    ],
+    label: "INFRASTRUCTURE & TOOLS",
+    skills: ["Docker", "AWS EC2", "Terraform", "Linux", "Git", "Inngest"],
   },
 ];
 

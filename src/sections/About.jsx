@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTheme } from "../context/ThemeContext";
 import { IoClose, IoChevronBack, IoChevronForward } from "react-icons/io5";
 import noiseTexture from "../assets/images/noise.webp";
@@ -6,16 +6,30 @@ import pic1 from "../assets/images/pic1.webp";
 import pic2 from "../assets/images/pic2.webp";
 import pic3 from "../assets/images/pic3.webp";
 
+const PORTFOLIO_IMAGES = [pic1, pic2, pic3];
+
+const EXPERIENCE = [
+  {
+    role: "Full-Stack Developer",
+    company: "Freelance",
+    year: "2024 - Present",
+  },
+];
+
 const About = ({ onClose }) => {
   const { isDark } = useTheme();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isSpinning, setIsSpinning] = useState(false);
+  const [spinKey, setSpinKey] = useState(0);
+  const closeTimerRef = useRef(null);
 
-  useEffect(() => {
-    setIsSpinning(true);
-    const timer = setTimeout(() => setIsSpinning(false), 500);
-    return () => clearTimeout(timer);
-  }, []);
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    },
+    [],
+  );
 
   const bg = isDark ? "bg-[#090909]" : "bg-[#f4f4f5]";
   const cardDark = "bg-[#141414] text-white";
@@ -25,32 +39,22 @@ const About = ({ onClose }) => {
   const textMuted = isDark ? "text-[#666]" : "text-[#6b7680]";
   const textLabel = isDark ? "text-[#666]" : "text-[#6b7680]";
 
-  const experience = [
-    {
-      role: "Full-Stack Developer",
-      company: "Freelance",
-      year: "2024 - Present",
-    },
-    // { role: "Frontend Developer", company: "TechCorp", year: "2022 - 2023" },
-    { role: "UI/UX Designer", company: "Freelance", year: "2023 - Present" },
-    // { role: "Junior Developer", company: "StartupXYZ", year: "2020 - 2021" },
-  ];
-
-  const portfolioImages = [pic1, pic2, pic3];
-
   const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % portfolioImages.length);
+    setCurrentImageIndex((prev) => (prev + 1) % PORTFOLIO_IMAGES.length);
   };
 
   const prevImage = () => {
     setCurrentImageIndex(
-      (prev) => (prev - 1 + portfolioImages.length) % portfolioImages.length,
+      (prev) => (prev - 1 + PORTFOLIO_IMAGES.length) % PORTFOLIO_IMAGES.length,
     );
   };
 
   const handleClose = () => {
-    setIsSpinning(true);
-    setTimeout(() => {
+    if (closeTimerRef.current !== null) return;
+
+    setSpinKey((key) => key + 1);
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
       onClose();
     }, 400);
   };
@@ -71,18 +75,22 @@ const About = ({ onClose }) => {
       />
 
       <div
-        className={`min-h-full lg:h-full md:rounded-t-[36px] pt-[10px] px-[10px] md:pt-[14.5px] md:px-[14.5px] pb-0 border-2 border-b-0 ${cardBorder} overflow-visible lg:overflow-hidden`}
+        className={`min-h-full lg:h-full md:rounded-t-[36px] pt-2.5 px-2.5 md:pt-[14.5px] md:px-[14.5px] pb-0 border-2 border-b-0 ${cardBorder} overflow-visible lg:overflow-hidden`}
       >
         <button
+          type='button'
           onClick={handleClose}
-          className={`group absolute top-[40px] md:top-[70px] left-1/2 -translate-x-1/2 z-30 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer border-2 overflow-hidden ${isDark ? "border-[#333] hover:bg-neutral-600/15" : "border-[#d1d5db] hover:bg-black/5"} transition-colors`}
+          aria-label='Close about section'
+          className={`group absolute top-10 md:top-17.5 left-1/2 -translate-x-1/2 z-30 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer border-2 overflow-hidden ${isDark ? "border-[#333] hover:bg-neutral-600/15" : "border-[#d1d5db] hover:bg-black/5"} transition-colors`}
         >
           <IoClose
-            className={`w-[23px] h-[23px] text-[#8f8f8f] group-hover:text-white transition-all duration-500 ease-out ${isSpinning ? "animate-spin-once" : ""}`}
+            key={spinKey}
+            aria-hidden='true'
+            className='w-5.75 h-5.75 text-[#8f8f8f] group-hover:text-white transition-all duration-500 ease-out animate-spin-once'
           />
         </button>
 
-        <div className='max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-2 md:gap-3 gap-[10.5px] pt-[110px] lg:pt-36 pb-0 lg:h-full'>
+        <div className='max-w-290 mx-auto grid grid-cols-1 lg:grid-cols-2 md:gap-3 gap-[10.5px] pt-27.5 lg:pt-36 pb-0 lg:h-full'>
           <div
             className={`border ${cardBorder} rounded-[22px] md:rounded-t-[27.5px] lg:rounded-b-none p-6 lg:p-8 flex flex-col ${card}`}
           >
@@ -102,11 +110,11 @@ const About = ({ onClose }) => {
               <p
                 className={`text-[16px] lg:text-[19px] font-bricolage-light tracking-wider mt-2`}
               >
-                I'm Ghushit Kumar Chutia, from Assam, India. My journey into
-                technology began with a curiosity for turning ideas into
-                reliable systems, which grew into a passion for backend
-                engineering. I care not only about how systems are built, but
-                also how they perform, scale, and evolve with users.
+                I'm Ghushit Kumar Chutia, from Assam, India. I started with
+                backend development because I wanted to understand what happens
+                after a request leaves the browser. Once I began building
+                interfaces too, I saw how choices about data and logic shape
+                what people can do on screen.
               </p>
             </div>
 
@@ -119,52 +127,63 @@ const About = ({ onClose }) => {
               <p
                 className={`text-[16px] lg:text-[19px] font-bricolage-light tracking-wider mt-2`}
               >
-                I build scalable backend systems and APIs that power
-                intelligent, data-driven applications with clean architecture,
-                performance, and reliability. My focus is on transforming
-                complex ideas into efficient, production-ready systems that
-                handle real-world scale, while continuously strengthening my
-                problem-solving skills and system design thinking.
+                I build web applications that help people make sense of
+                information and decide what to do next. When a system makes a
+                suggestion, I think about what evidence it can show and when it
+                should leave the decision to the person using it.
               </p>
             </div>
           </div>
 
           <div className='flex flex-col lg:grid lg:grid-rows-[1.2fr_1fr] md:gap-3 gap-[10.5px] lg:h-full lg:overflow-hidden'>
-            <div className='grid grid-cols-[1.35fr_1fr] lg:grid-cols-2 gap-[10.5px] md:gap-3 min-h-[250px] lg:min-h-0'>
+            <div className='grid grid-cols-[1.35fr_1fr] lg:grid-cols-2 gap-[10.5px] md:gap-3 min-h-62.5 lg:min-h-0'>
               <div
                 className={`rounded-[20px] md:rounded-[27.5px] overflow-hidden relative ${card}`}
               >
                 <img
-                  src={portfolioImages[currentImageIndex]}
-                  alt='Portfolio'
+                  src={PORTFOLIO_IMAGES[currentImageIndex]}
+                  alt={`Personal photo ${currentImageIndex + 1}`}
                   className='w-full h-full object-cover'
                 />
 
                 <button
+                  type='button'
                   onClick={prevImage}
+                  aria-label='Show previous photo'
                   className='absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 w-7 h-7 lg:w-9 lg:h-9 rounded-full bg-black/25 backdrop-blur-sm flex items-center justify-center cursor-pointer active:scale-95 transition-transform duration-150'
                 >
-                  <IoChevronBack className='w-4 h-4 lg:w-5 lg:h-5 text-white/90' />
+                  <IoChevronBack
+                    aria-hidden='true'
+                    className='w-4 h-4 lg:w-5 lg:h-5 text-white/90'
+                  />
                 </button>
                 <button
+                  type='button'
                   onClick={nextImage}
+                  aria-label='Show next photo'
                   className='absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 w-7 h-7 lg:w-9 lg:h-9 rounded-full bg-black/25 backdrop-blur-sm flex items-center justify-center cursor-pointer active:scale-95 transition-transform duration-150'
                 >
-                  <IoChevronForward className='w-4 h-4 lg:w-5 lg:h-5 text-white/90' />
+                  <IoChevronForward
+                    aria-hidden='true'
+                    className='w-4 h-4 lg:w-5 lg:h-5 text-white/90'
+                  />
                 </button>
 
                 <div
-                  className='absolute bottom-4 lg:bottom-5 left-1/2 -translate-x-1/2 px-[11px] py-[7px] rounded-full flex gap-2 lg:gap-2.5'
+                  className='absolute bottom-4 lg:bottom-5 left-1/2 -translate-x-1/2 px-2.75 py-1.75 rounded-full flex gap-2 lg:gap-2.5'
                   style={{
                     background: "rgba(0, 0, 0, 0.15)",
                     backdropFilter: "blur(8px)",
                     WebkitBackdropFilter: "blur(8px)",
                   }}
                 >
-                  {portfolioImages.map((_, index) => (
+                  {PORTFOLIO_IMAGES.map((image, index) => (
                     <button
-                      key={index}
+                      key={image}
+                      type='button'
                       onClick={() => setCurrentImageIndex(index)}
+                      aria-label={`Show photo ${index + 1}`}
+                      aria-pressed={currentImageIndex === index}
                       className={`w-2 h-2 lg:w-2.5 lg:h-2.5 rounded-full transition-all duration-300 ${
                         currentImageIndex === index
                           ? "bg-white scale-110"
@@ -216,7 +235,7 @@ const About = ({ onClose }) => {
                   </span>
                   <div className='flex-1 flex flex-col justify-center'>
                     <h3 className='text-[14px] lg:text-[18px] font-bricolage-light mt-2'>
-                      3rd year, Btech CSE
+                      4th year, B.Tech CSE
                     </h3>
                     <p
                       className={`text-[11.5px] lg:text-[14.5px] font-bricolage-light mt-1 ${textMuted}`}
@@ -242,10 +261,10 @@ const About = ({ onClose }) => {
                 EXPERIENCE
               </span>
 
-              <div className='mt-[14px] md:mt-5 space-y-3 lg:space-y-4'>
-                {experience.map((exp, index) => (
+              <div className='mt-3.5 md:mt-5 space-y-3 lg:space-y-4'>
+                {EXPERIENCE.map((exp) => (
                   <div
-                    key={index}
+                    key={`${exp.role}-${exp.company}`}
                     className='flex items-center justify-between'
                   >
                     <span className='text-[14px] lg:text-[18px] font-bricolage-light whitespace-nowrap'>

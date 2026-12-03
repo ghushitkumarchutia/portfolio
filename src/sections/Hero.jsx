@@ -10,19 +10,19 @@ import { HiOutlineMail } from "react-icons/hi";
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { IoCopyOutline } from "react-icons/io5";
 import {
-  SiFigma,
-  SiRive,
-  SiSketch,
-  SiPenpot,
-  SiFramer,
-  SiCanva,
-  SiAdobephotoshop,
-  SiAdobeillustrator,
-  SiMiro,
-  SiProtodotio,
-  SiWebflow,
-  SiMaze,
-  SiHotjar,
+  SiReact,
+  SiNextdotjs,
+  SiJavascript,
+  SiTypescript,
+  SiNodedotjs,
+  SiExpress,
+  SiPython,
+  SiFlask,
+  SiPostgresql,
+  SiSqlite,
+  SiRedis,
+  SiDocker,
+  SiTerraform,
 } from "react-icons/si";
 import noiseTexture from "../assets/images/noise.webp";
 import profile from "../assets/images/profile.webp";
@@ -39,34 +39,36 @@ const ArrowIcon = ({ className = "" }) => (
   </svg>
 );
 
-const DESIGN_SKILL_ROWS = [
+const DEVELOPER_SKILL_ROWS = [
   [
-    { Icon: SiFigma, color: "text-[#F24E1E]" },
-    { Icon: SiRive, color: "text-[#1DFF97]" },
-    { Icon: SiSketch, color: "text-[#FDB300]" },
-    { Icon: SiPenpot, color: "text-[#FF4154]" },
-    { Icon: SiFramer, color: "text-[#0055FF]" },
-    { Icon: SiCanva, color: "text-[#00C4CC]" },
+    { Icon: SiReact, color: "text-[#61DAFB]" },
+    { Icon: SiNextdotjs, color: "text-[#8A8A8A]" },
+    { Icon: SiJavascript, color: "text-[#F7DF1E]" },
+    { Icon: SiTypescript, color: "text-[#3178C6]" },
+    { Icon: SiNodedotjs, color: "text-[#339933]" },
   ],
   [
-    { Icon: SiAdobephotoshop, color: "text-[#31A8FF]" },
-    { Icon: SiAdobeillustrator, color: "text-[#FF9A00]" },
-    { Icon: SiMiro, color: "text-[#FFD02F]" },
-    { Icon: SiProtodotio, color: "text-[#38BDF8]" },
-    { Icon: SiWebflow, color: "text-[#146EF5]" },
-    { Icon: SiMaze, color: "text-[#5F5AF6]" },
-    { Icon: SiHotjar, color: "text-[#FD3A5C]" },
+    { Icon: SiExpress, color: "text-[#8A8A8A]" },
+    { Icon: SiPython, color: "text-[#3776AB]" },
+    { Icon: SiFlask, color: "text-[#8A8A8A]" },
+    { Icon: SiPostgresql, color: "text-[#4169E1]" },
+    { Icon: SiSqlite, color: "text-[#003B57]" },
+    { Icon: SiRedis, color: "text-[#DC382D]" },
+    { Icon: SiDocker, color: "text-[#2496ED]" },
+    { Icon: SiTerraform, color: "text-[#844FBA]" },
   ],
 ];
 
-const DUPLICATED_DESIGN_SKILL_ROWS = DESIGN_SKILL_ROWS.map((row) =>
+const DUPLICATED_DEVELOPER_SKILL_ROWS = DEVELOPER_SKILL_ROWS.map((row) =>
   Array(10).fill(row).flat(),
 );
 
-const DesignSkillsMarquee = memo(function DesignSkillsMarquee({ isDark }) {
+const DeveloperSkillsMarquee = memo(function DeveloperSkillsMarquee({
+  isDark,
+}) {
   return (
     <div className='flex-1 w-full flex flex-col justify-center gap-2 relative overflow-hidden pb-1'>
-      {DUPLICATED_DESIGN_SKILL_ROWS.map((skills, rowIndex) => (
+      {DUPLICATED_DEVELOPER_SKILL_ROWS.map((skills, rowIndex) => (
         <div
           key={rowIndex}
           className='flex overflow-hidden select-none w-full mask-gradient'
@@ -216,8 +218,8 @@ const Hero = ({ onShowAbout, onShowProject, onShowSkill }) => {
                     ABOUT
                   </span>
                   <p className='text-[34px] font-bricolage-light leading-snug max-w-[90%] mb-16'>
-                    I design interfaces that make complex products easier to
-                    understand and use.
+                    I build web apps and think through how a change in one part
+                    affects the rest.
                   </p>
 
                   <div className='absolute flex items-center bottom-0 right-0'>
@@ -293,7 +295,7 @@ const Hero = ({ onShowAbout, onShowProject, onShowSkill }) => {
                     CLICK & VIEW ALL
                   </span>
                 </span>
-                <DesignSkillsMarquee isDark={isDark} />
+                <DeveloperSkillsMarquee isDark={isDark} />
               </button>
 
               <div

@@ -10,12 +10,12 @@ import { HiOutlineMail } from "react-icons/hi";
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { IoCopyOutline } from "react-icons/io5";
 import {
-  SiFigma,
-  SiRive,
-  SiSketch,
-  SiPenpot,
-  SiFramer,
-  SiCanva,
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiNodedotjs,
+  SiPython,
+  SiPostgresql,
 } from "react-icons/si";
 import noiseTexture from "../assets/images/noise.webp";
 import profile from "../assets/images/profile.webp";
@@ -32,52 +32,54 @@ const ArrowIcon = ({ className = "" }) => (
   </svg>
 );
 
-const MOBILE_DESIGN_SKILLS = [
-  { Icon: SiFigma, color: "text-[#F24E1E]" },
-  { Icon: SiRive, color: "text-[#1DFF97]" },
-  { Icon: SiSketch, color: "text-[#FDB300]" },
-  { Icon: SiPenpot, color: "text-[#FF4154]" },
-  { Icon: SiFramer, color: "text-[#0055FF]" },
-  { Icon: SiCanva, color: "text-[#00C4CC]" },
+const MOBILE_DEVELOPER_SKILLS = [
+  { Icon: SiReact, color: "text-[#61DAFB]" },
+  { Icon: SiNextdotjs, color: "text-[#8A8A8A]" },
+  { Icon: SiTypescript, color: "text-[#3178C6]" },
+  { Icon: SiNodedotjs, color: "text-[#339933]" },
+  { Icon: SiPython, color: "text-[#3776AB]" },
+  { Icon: SiPostgresql, color: "text-[#4169E1]" },
 ];
 
-const DUPLICATED_MOBILE_DESIGN_SKILLS = Array(10)
-  .fill(MOBILE_DESIGN_SKILLS)
+const DUPLICATED_MOBILE_DEVELOPER_SKILLS = Array(10)
+  .fill(MOBILE_DEVELOPER_SKILLS)
   .flat();
 
-const MobileDesignSkillsMarquee = memo(function MobileDesignSkillsMarquee({
-  isDark,
-}) {
-  return (
-    <div className='flex-1 w-[95%] flex items-center justify-center relative overflow-hidden'>
-      <div className='marquee marquee-mask w-full'>
-        {[0, 1].map((copyIndex) => (
-          <div
-            key={copyIndex}
-            className='marquee__content gap-4 pr-4'
-            aria-hidden={copyIndex === 1 ? true : undefined}
-          >
-            {DUPLICATED_MOBILE_DESIGN_SKILLS.map(({ Icon, color }, index) => (
-              <div
-                key={index}
-                className={[
-                  "w-14 h-14 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300",
-                  isDark
-                    ? "bg-[#252525]"
-                    : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]",
-                ].join(" ")}
-              >
-                {createElement(Icon, {
-                  className: ["w-7 h-7", color].join(" "),
-                })}
-              </div>
-            ))}
-          </div>
-        ))}
+const MobileDeveloperSkillsMarquee = memo(
+  function MobileDeveloperSkillsMarquee({ isDark }) {
+    return (
+      <div className='flex-1 w-[95%] flex items-center justify-center relative overflow-hidden'>
+        <div className='marquee marquee-mask w-full'>
+          {[0, 1].map((copyIndex) => (
+            <div
+              key={copyIndex}
+              className='marquee__content gap-4 pr-4'
+              aria-hidden={copyIndex === 1 ? true : undefined}
+            >
+              {DUPLICATED_MOBILE_DEVELOPER_SKILLS.map(
+                ({ Icon, color }, index) => (
+                  <div
+                    key={index}
+                    className={[
+                      "w-14 h-14 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300",
+                      isDark
+                        ? "bg-[#252525]"
+                        : "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)]",
+                    ].join(" ")}
+                  >
+                    {createElement(Icon, {
+                      className: ["w-7 h-7", color].join(" "),
+                    })}
+                  </div>
+                ),
+              )}
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
-  );
-});
+    );
+  },
+);
 
 const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
   const { isDark, toggleTheme } = useTheme();
@@ -134,8 +136,8 @@ const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
             ABOUT
           </span>
           <p className='text-[23px] font-bricolage-light leading-snug my-4'>
-            I design interfaces that make complex products easier to understand
-            and use.
+            I build web apps and think through how a change in one part affects
+            the rest.
           </p>
           <div className='flex justify-end'>
             <button
@@ -161,7 +163,7 @@ const MobileHero = ({ onShowAbout, onShowProject, onShowSkill }) => {
             >
               Click to view all
             </span>
-            <MobileDesignSkillsMarquee isDark={isDark} />
+            <MobileDeveloperSkillsMarquee isDark={isDark} />
           </div>
 
           <div
